@@ -5,6 +5,8 @@ const socials={Instagram:'https://www.instagram.com/_paula_sameh_/',TikTok:'http
 const ext=(label,url,cls='')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+up+'</a>';
 let ar=location.search.includes('lang=ar'),expanded=false,allReels=false;
 const t=(en,arabic)=>ar?arabic:en;
+const linktree='https://linktr.ee/Paula_Sameh';
+const resources=()=>ext(t('Video links · Linktree','روابط الفيديوهات · Linktree'),linktree,'resources');
 const projects=[
 ['Fi Sketak','fi','Parcel delivery','توصيل الطرود','Next.js · TypeScript · Neon PostgreSQL · Flutter',
 'How do you deliver a parcel using a trip someone already makes? Fi Sketak connects senders in Aswan with commuters and smart lockers.',
@@ -92,13 +94,13 @@ function render(){
 <div class="face">${document.querySelector('#portrait').innerHTML}</div>
 <div class="intro"><div class="location"><span></span>${t('Based in Egypt','مصر')}</div>
 <p>${t('Software developer<br>& content creator','مطوّر برمجيات<br>وصانع محتوى')}<em>.</em></p>
-<a href="#work" class="see"><span>↓</span>${t('Explore my work','شوف شغلي')}</a></div>
+<div class="actions">${resources()}<a href="#work" class="see">${t('My work','شغلي')} ↓</a></div></div>
 <div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS ✳ WATCH MY REELS ✳ </textPath></text></svg><i></i></a>
 <div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
 <section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"></button></div><div id="cards" class="cards"></div></section>
 <section class="block" id="videos"><div class="row">${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div>
 <div class="reels" id="gallery">${reels.map((r,i)=>`<button class="reel" ${i>5&&!allReels?"hidden":""} data-reel="${i}"><span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt=""><span class="play">▶</span><b dir="ltr">${r[4]}</b></span><strong>${t(r[1],r[2])}</strong></button>`).join('')}</div>
-<div class="links socials"><button class="talk" id="moreVids" aria-controls="gallery" aria-expanded="${allReels}">${allReels?t("Show fewer −","عرض أقل −"):t("All videos (12) +","كل الفيديوهات (١٢) +")}</button>${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
+<div class="links socials"><button class="talk" id="moreVids" aria-controls="gallery" aria-expanded="${allReels}">${allReels?t("Show fewer −","عرض أقل −"):t("All videos (12) +","كل الفيديوهات (١٢) +")}</button>${resources()}${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
 <section class="block split" id="services"><div>${head('Services','خدماتي')}<p>${t('Have a project in mind?','عندك فكرة مشروع؟')}</p>${ext(t('Tell me about it','احكيلي عنها'),wa,'underline')}</div>
 <div>${services.map(([en,arab,a,b],i)=>`<details ${i===0?'open':''}><summary><i>0${i+1}</i>${t(en,arab)}<span></span></summary><p>${t(a,b)}</p>${ext(t('Ask about this service','اسأل عن الخدمة'),wa+'?text='+encodeURIComponent(t('Hi Paula, I’d like to discuss ','أهلاً يا بولا، حابب أتكلم معاك عن ')+t(en,arab)),'service-link')}</details>`).join('')}</div></section>
 <section class="block split" id="about"><div>${head('About me','عنّي')}<a class="talk" download href="Paula-Sameh-CV.pdf">${t('Download CV','تحميل السيرة الذاتية')} ↓</a></div>
@@ -109,7 +111,7 @@ ${[
 ['Mentoring & competition','التدريب والمسابقات','I mentor around 15 students at ICPC AAST Aswan. Our team placed 40th on Day 7 of the 2026 ECPC qualifiers and 73rd in the national finals.','بدرّب حوالي ١٥ طالب على حل المسائل مع ICPC في الأكاديمية. فريقنا حقق المركز ٤٠ في اليوم السابع من تصفيات ECPC ٢٠٢٦ والمركز ٧٣ في النهائي.']
 ].map(([a,b,c,d])=>`<article><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}</div></section></main>
 <footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
-<div class="links">${links(socials)}<a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
+<div class="links">${links({...socials,Linktree:linktree})}<a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
  showProjects()
 }
 document.addEventListener('click',e=>{
