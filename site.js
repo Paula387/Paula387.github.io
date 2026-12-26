@@ -90,12 +90,12 @@ function render(){
 <header class="row"><a class="logo" href="#top" aria-label="Paula Sameh" dir="ltr">PS${star}</a><nav id="nav">${nav()}</nav>
 <div class="tools"><button class="lang" lang="${ar?'en':'ar'}">${ar?'EN':'عربي'}</button><a class="talk" href="#contact">${t('Let’s talk','نتكلم')}${up}</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t('Menu','القائمة')}"><span></span><span></span></button></div></header>
 <main><section class="hero">
-<h1 dir="ltr" aria-label="Paula Sameh"><svg viewBox="0 0 1200 282" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#ff4033"/><stop offset="1" stop-color="#86110f"/></linearGradient></defs><text x="-7" y="278" textLength="542" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">PAULA</text><text x="642" y="278" textLength="565" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">SAMEH</text></svg></h1>
+<h1 dir="ltr" aria-label="Paula Sameh"><img src="assets/paula-sameh.svg" alt="Paula Sameh" fetchpriority="high"></h1>
 <div class="face">${document.querySelector('#portrait').innerHTML}</div>
 <div class="intro"><div class="location"><span></span>${t('Based in Egypt','مصر')}</div>
 <p>${t('Software developer<br>& content creator','مطوّر برمجيات<br>وصانع محتوى')}<em>.</em></p>
 <div class="actions">${resources()}<a href="#work" class="see">${t('My work','شغلي')} ↓</a></div></div>
-<div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS ✳ WATCH MY REELS ✳ </textPath></text></svg><i></i></a>
+<div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS • WATCH MY REELS • </textPath></text></svg><i></i></a>
 <div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
 <section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"></button></div><div id="cards" class="cards"></div></section>
 <section class="block" id="videos"><div class="row">${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div>
