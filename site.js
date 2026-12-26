@@ -1,0 +1,141 @@
+const root=document.querySelector('#site'),modal=document.querySelector('dialog');
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const up=icon('up'),star=icon('star'),mail='paulasameh549@gmail.com',wa='https://wa.me/201064466757';
+const socials={Instagram:'https://www.instagram.com/_paula_sameh_/',TikTok:'https://www.tiktok.com/@paula_sameh64',Facebook:'https://www.facebook.com/713782395156129',LinkedIn:'https://www.linkedin.com/in/paula-sameh',GitHub:'https://github.com/Paula387'};
+const ext=(label,url,cls='')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+up+'</a>';
+let ar=location.search.includes('lang=ar'),expanded=false,allReels=false;
+const t=(en,arabic)=>ar?arabic:en;
+const projects=[
+['Fi Sketak','fi','Parcel delivery','توصيل الطرود','Next.js · TypeScript · Neon PostgreSQL · Flutter',
+'How do you deliver a parcel using a trip someone already makes? Fi Sketak connects senders in Aswan with commuters and smart lockers.',
+'فكرة في سكتك إن طردك يوصل مع حد رايح نفس المكان في أسوان، مع إمكانية الاستلام والتسليم من خزائن ذكية.',
+'I built the full web frontend and connected the admin dashboard to Neon PostgreSQL. I also set up the Flutter project for the companion app shown here.',
+'طورت واجهة الموقع بالكامل وربطت لوحة الإدارة بقاعدة بيانات Neon PostgreSQL. وشاركت في إعداد مشروع Flutter للتطبيق الظاهر هنا.',
+{'Website':'https://fi-sketak-frontend.vercel.app'}],
+['Sushi & Grill','sushi','Ordering & loyalty','الطلبات ونقاط الولاء','React · TypeScript · Supabase · Playwright',
+'One workspace for restaurant staff to edit live orders, assign drivers and print receipts, with a loyalty program for customers.',
+'لوحة واحدة لإدارة الطلبات لحظة بلحظة وتعيين السائقين وطباعة الفواتير، مع برنامج نقاط للعملاء.',
+'I built order management and connected rewards to checkout. I wrote 15 automated scenarios to check cases like tied ranks and a cancellation being processed twice.',
+'طورت شاشة الطلبات وربطت نقاط الولاء بالدفع. كتبت ١٥ سيناريو اختبار آلي، منها تعادل العملاء في الترتيب وتكرار طلب الإلغاء.',
+{}],
+['Feek Nafas','feek','Competitive programming','البرمجة التنافسية','React · TypeScript · Supabase · Codeforces API',
+'A head-to-head programming arena where players race to solve Codeforces problems. A practice mode lets them search by topic and difficulty between matches.',
+'منصة للمنافسة في حل مسائل Codeforces، مع مساحة للتدريب بين المباريات حسب الموضوع والصعوبة.',
+'I built account registration, the live match interface and chat, the practice filters and the leaderboard that shows each player’s rank.',
+'طورت تسجيل الحسابات وشاشة المباراة والدردشة وفلاتر التدريب ولوحة ترتيب المتسابقين.',
+{'Website':'https://feek-nafas.vercel.app','GitHub':'https://github.com/bishoyelmalah/Feek-Nafas'}],
+['Plantify ERP','plant','Nursery management','إدارة المشاتل','Java · JavaFX · Node.js',
+'A desktop application for nurseries and landscaping teams to organize projects, employees and maintenance tasks.',
+'تطبيق لإدارة المشاتل ومشروعات تنسيق الحدائق وتوزيع مهام الفريق.',
+'I implemented sign-in, profiles and staffing. I linked tasks to their owners and projects and added alerts based on sensor readings.',
+'نفذت تسجيل الدخول والملفات الشخصية وتوزيع الفرق، وربطت كل مهمة بمشروعها والمسؤول عنها وأضفت تنبيهات لقراءات الحساسات.',
+{'GitHub':'https://github.com/bishoyelmalah/Plantify'}],
+['Crypto Tool','crypto','Cybersecurity education','تعليم الأمن السيبراني','Python · CustomTkinter',
+'A desktop learning tool for experimenting with encryption, decryption and hashing in one interface.',
+'تطبيق تعليمي لتجربة التشفير وفك التشفير ودوال التجزئة في واجهة واحدة.',
+'I worked on the encryption modules and key handling, and wrote tests to verify that six classical ciphers recover the original text.',
+'طورت وحدات التشفير وإدارة المفاتيح وكتبت اختبارات للتأكد من استعادة النص الأصلي مع ست طرق تشفير كلاسيكية.',
+{'GitHub':'https://github.com/Paula387/cyber-project'}]
+];
+const art=k=>'<div class="art '+k+'" dir="ltr" aria-hidden="true">'+({
+fi:'<img src="assets/fi6.png" alt=""><img src="assets/fi11.png" alt=""><img src="assets/fi2.png" alt="">',
+sushi:'<b>SUSHI<br>& GRILL</b><img src="assets/sushi.png" alt="">',
+feek:'<img src="assets/feek.png" alt="">',
+plant:'<svg viewBox="0 0 120 120"><g fill="#cbfaa1"><path d="M58 95Q5 99 6 39Q60 39 58 95M62 76Q51 16 117 9Q121 71 62 76"/><path d="M61 109Q59 79 96 79Q92 113 61 109"/></g></svg><b>Plantify</b>',
+crypto:'<div class="cipher">0513 1702 1029 0817 1102 2310 0011 1001 1010 0101 1100 1000 0010 0101 1010 1001 0001 1001 1001 0110 1011 0100 1001 1100 1001 0000 1010 0101 0101 0010 1010 0011 1010 0111 0001 1000 1111 0100 0000 1010 0001 0001 1001 1010 0100 1001 1110 0001 0100 1100 0001</div><b>[ Crypto Tool ]</b>'})[k]+'</div>';
+const reels=[
+['web','15 checks before you ship an AI-built site','١٥ خطوة قبل ما تنشر موقع مبني بالـAI','2568087676937559','65,762','7686372972612848917','32,268'],
+['ecpc','Getting ready for ECPC','استعداداتنا لمسابقة ECPC','1666306397764612','59,185','7675469621645954325','15,951'],
+['os','Operating systems, visualized','ذاكر نظم التشغيل بالصورة','1972570940848010','53,544','7722549187153251604','38,653','DhTIN6Ng_ud','47,816'],
+['vlog','A night with friends','من كواليس الحفلة','1354293896721685','41,260','7711805502090530069','4,144','DgImRhhgOrM','5,198'],
+['ai','AI beyond the job market','الذكاء الاصطناعي وسوق العمل','1402731668451256','10,628','7684254037167934741','3,766'],
+['uni','A day with Rally Society','يوم مع الجامعة وRally Society','988057963912951','6,989','7710290603950624020','572'],
+['day','ECPC Day 7 vlog','يوم التصفيات في ECPC','1799873544533266','13,986','7676389944213900565','1,589'],
+['lead','Meeting tech leads','لقاء مع قادة الفرق التقنية','1080160101075450','7,813','7677927119279721748','1,004'],
+['sys','Our first working system','أول سيستم نعمله','1331772225579782','5,805','7697374890617294100','2,465','DekaohDgBil','3,484'],
+['human','The human side of security','العنصر البشري في الأمن السيبراني','1664780438483889','2,930','7709177437678095637','588','Df2VnOHTG23','2,064'],
+['secure','Security checks for AI code','تأمين الكود المكتوب بالذكاء الاصطناعي','1941935996963760','1,210','7713356835176107284','431','DgSL7KqganO','5,712'],
+['phone','New number, old accounts','غيّرت رقمك؟ راجع حساباتك','2144089289646693','791','7706962941655944468','988','Dfm1Z7CgD8i','1,392']
+];
+const platforms=r=>[['Facebook','https://www.facebook.com/reel/'+r[3]+'/',r[4]],['TikTok',socials.TikTok+'/video/'+r[5],r[6]],...(r[7]?[['Instagram','https://www.instagram.com/reel/'+r[7]+'/',r[8]]]:[])];
+const services=[
+['Websites & web apps','مواقع وتطبيقات الويب','From portfolio sites to ordering systems. I design responsive pages and build the forms, accounts and workflows your visitors need.','من البورتفوليو لمواقع الطلبات، بصمم الواجهات للموبايل والكمبيوتر وبطوّر تسجيل الحسابات والنماذج وخطوات الاستخدام.'],
+['Dashboards & integrations','لوحات التحكم وربط الأنظمة','I connect interfaces to databases and APIs, build staff dashboards and automate routine checks. Think order tracking, permissions and reports.','بربط الواجهات بقواعد البيانات والخدمات الخارجية، وبطوّر لوحات لإدارة الطلبات والصلاحيات والتقارير.'],
+['Tech content & scripting','صناعة المحتوى وكتابة السكريبت','I turn a product or technical idea into a short Arabic video, from research and a clear script to a hands-on demo or on-camera explanation.','بحوّل فكرتك أو منتجك التقني لفيديو قصير بالعربي، من البحث وكتابة السكريبت للتجربة العملية والشرح قدام الكاميرا.'],
+['Short-form video editing','مونتاج الفيديوهات القصيرة','I edit footage for Reels, Shorts and TikTok with clean cuts, Arabic captions, motion graphics and platform-ready exports.','بعمل مونتاج للريلز والشورتس وتيك توك، من اختيار اللقطات وضبط الإيقاع للترجمة العربية والموشن وتجهيز النسخ للنشر.']
+];
+const links=obj=>Object.entries(obj).map(([k,v])=>ext(k,v)).join('');
+function openDetails(html){
+ modal.innerHTML='<button class="close" aria-label="'+t('Close','إغلاق')+'">×</button>'+html;
+ modal.setAttribute('aria-labelledby','detail-title');modal.showModal();modal.scrollTop=0;
+}
+function project(i){
+ const [title,key,en,arab,tech,a,b,c,d,urls]=projects[i];
+ openDetails((key==='sushi'?'<div class="art rest"><img alt="Sushi & Grill" src="assets/restaurant.png"><img src="assets/sushi.png" alt=""></div>':art(key))+'<div class="inside"><small>'+t(en,arab)+'</small><h2 id="detail-title">'+title+'</h2><p>'+t(a,b)+'</p><h3>'+t('My contribution','دوري في المشروع')+'</h3><p>'+t(c,d)+'</p><strong dir="ltr">'+tech+'</strong><div class="links">'+links(urls)+'<a href="#contact" data-inquire>'+t('Get in touch','تواصل معي')+up+'</a></div></div>');
+}
+function reel(i){
+ const r=reels[i];
+ openDetails('<div class="vid"><img src="assets/cover-'+r[0]+'.jpg" alt=""><div class="inside"><small>'+t('Watch on','شاهد على')+'</small><h2 id="detail-title">'+t(r[1],r[2])+'</h2>'+platforms(r).map(([n,url,count])=>ext(n+' <span>'+count+' '+t('views','مشاهدة')+'</span>',url,'platform')).join('')+'</div></div>')
+}
+const nav=()=>[['work','Projects','المشاريع'],['videos','Videos','الفيديوهات'],['services','Services','الخدمات'],['about','About','عني']].map(([id,a,b])=>'<a href="#'+id+'">'+t(a,b)+'</a>').join('');
+const head=(a,b)=>'<h2>'+t(a,b)+'<em>.</em></h2>';
+function showProjects(){
+ document.querySelector('.cards').innerHTML=projects.slice(0,expanded?5:3).map(([title,k,en,arab],i)=>'<button class="card" data-project="'+i+'">'+art(k)+'<span class="caption"><i>0'+(i+1)+'</i><span><b>'+title+'</b><small>'+t(en,arab)+'</small></span>'+up+'</span></button>').join('');
+ const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects (5)','كل المشاريع (٥)'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)
+}
+function render(){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+ root.innerHTML=`
+<header class="row"><a class="logo" href="#top" aria-label="Paula Sameh" dir="ltr">PS${star}</a><nav id="nav">${nav()}</nav>
+<div class="tools"><button class="lang" lang="${ar?'en':'ar'}">${ar?'EN':'عربي'}</button><a class="talk" href="#contact">${t('Let’s talk','نتكلم')}${up}</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t('Menu','القائمة')}"><span></span><span></span></button></div></header>
+<main><section class="hero">
+<h1 dir="ltr" aria-label="Paula Sameh"><svg viewBox="0 0 1200 282" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#ff4033"/><stop offset="1" stop-color="#86110f"/></linearGradient></defs><text x="-7" y="278" textLength="542" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">PAULA</text><text x="642" y="278" textLength="565" lengthAdjust="spacingAndGlyphs" fill="url(#ink)">SAMEH</text></svg></h1>
+<div class="face">${document.querySelector('#portrait').innerHTML}</div>
+<div class="intro"><div class="location"><span></span>${t('Based in Egypt','مصر')}</div>
+<p>${t('Software developer<br>& content creator','مطوّر برمجيات<br>وصانع محتوى')}<em>.</em></p>
+<a href="#work" class="see"><span>↓</span>${t('Explore my work','شوف شغلي')}</a></div>
+<div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS ✳ WATCH MY REELS ✳ </textPath></text></svg><i></i></a>
+<div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
+<section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"></button></div><div id="cards" class="cards"></div></section>
+<section class="block" id="videos"><div class="row">${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div>
+<div class="reels" id="gallery">${reels.map((r,i)=>`<button class="reel" ${i>5&&!allReels?"hidden":""} data-reel="${i}"><span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt=""><span class="play">▶</span><b dir="ltr">${r[4]}</b></span><strong>${t(r[1],r[2])}</strong></button>`).join('')}</div>
+<div class="links socials"><button class="talk" id="moreVids" aria-controls="gallery" aria-expanded="${allReels}">${allReels?t("Show fewer −","عرض أقل −"):t("All videos (12) +","كل الفيديوهات (١٢) +")}</button>${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
+<section class="block split" id="services"><div>${head('Services','خدماتي')}<p>${t('Have a project in mind?','عندك فكرة مشروع؟')}</p>${ext(t('Tell me about it','احكيلي عنها'),wa,'underline')}</div>
+<div>${services.map(([en,arab,a,b],i)=>`<details ${i===0?'open':''}><summary><i>0${i+1}</i>${t(en,arab)}<span></span></summary><p>${t(a,b)}</p>${ext(t('Ask about this service','اسأل عن الخدمة'),wa+'?text='+encodeURIComponent(t('Hi Paula, I’d like to discuss ','أهلاً يا بولا، حابب أتكلم معاك عن ')+t(en,arab)),'service-link')}</details>`).join('')}</div></section>
+<section class="block split" id="about"><div>${head('About me','عنّي')}<a class="talk" download href="Paula-Sameh-CV.pdf">${t('Download CV','تحميل السيرة الذاتية')} ↓</a></div>
+<div><p class="bio">${t('I’m Paula, a computer science student at AASTMT in Aswan. I build web apps, study cybersecurity and make Arabic videos about what I learn along the way.','أنا بولا سامح، طالب علوم حاسب في الأكاديمية العربية بأسوان. بطوّر تطبيقات ويب، وبدرس الأمن السيبراني وبشارك اللي بتعلمه في فيديوهات بالعربي.')}</p>
+${[
+['Software & data','البرمجيات والبيانات','React, Next.js, TypeScript, Python, Java and SQL. I trained in data analysis with DEPI and use Power BI and Excel to explore and present data.','بشتغل بـ React وNext.js وTypeScript وPython وJava وSQL. اتدربت على تحليل البيانات في مبادرة رواد مصر الرقمية وبستخدم Power BI وExcel.'],
+['Cybersecurity & IT','الأمن السيبراني','Google Cybersecurity Certificate, 2026. At EVA Pharma I worked with Windows Server and Active Directory. I also lead security workshops for 30–40 students at GDG on Campus.','حصلت على شهادة جوجل في الأمن السيبراني في ٢٠٢٦. اتدربت في إيفا فارما على Windows Server وActive Directory، وبقدم ورش توعية لـ٣٠ لحد ٤٠ طالب مع GDG.'],
+['Mentoring & competition','التدريب والمسابقات','I mentor around 15 students at ICPC AAST Aswan. Our team placed 40th on Day 7 of the 2026 ECPC qualifiers and 73rd in the national finals.','بدرّب حوالي ١٥ طالب على حل المسائل مع ICPC في الأكاديمية. فريقنا حقق المركز ٤٠ في اليوم السابع من تصفيات ECPC ٢٠٢٦ والمركز ٧٣ في النهائي.']
+].map(([a,b,c,d])=>`<article><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}</div></section></main>
+<footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
+<div class="links">${links(socials)}<a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
+ showProjects()
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button,a');
+ if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+ if(!button)return;
+ const menu=root.querySelector('.menu');
+ if(button.matches('.menu')){menu.setAttribute('aria-expanded',root.querySelector('header').classList.toggle('opened'));return}
+ menu.setAttribute('aria-expanded','false');root.querySelector('header').classList.remove('opened');
+ if(button.matches('.lang')){
+  ar=!ar;render();
+  try{const u=new URL(location.href);u.hash='';if(ar)u.searchParams.set('lang','ar');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch{}
+ }
+ if(button.id==='moreVids'){
+  allReels=!allReels;button.setAttribute('aria-expanded',allReels);
+  button.textContent=allReels?t('Show fewer −','عرض أقل −'):t('All videos (12) +','كل الفيديوهات (١٢) +');
+  root.querySelectorAll('.reel').forEach((r,i)=>r.hidden=i>5&&!allReels);
+  if(!allReels)document.querySelector('#videos').scrollIntoView();
+ }
+ if(button.id==='more'){expanded=!expanded;showProjects()}
+ if(button.dataset.project!=null)project(button.dataset.project);
+ if(button.dataset.reel!=null)reel(button.dataset.reel);
+ if(button.matches('.close,[data-inquire]'))modal.close()
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.querySelector('.opened'))root.querySelector('.menu').click()});
+render();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
