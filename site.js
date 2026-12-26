@@ -17,7 +17,7 @@ const projects=[
 'لوحة واحدة لإدارة الطلبات لحظة بلحظة وتعيين السائقين وطباعة الفواتير، مع برنامج نقاط للعملاء.',
 'I built order management and connected rewards to checkout. I wrote 15 automated scenarios to check cases like tied ranks and a cancellation being processed twice.',
 'طورت شاشة الطلبات وربطت نقاط الولاء بالدفع. كتبت ١٥ سيناريو اختبار آلي، منها تعادل العملاء في الترتيب وتكرار طلب الإلغاء.',
-{}],
+{'Website':'https://sushi-and-grill.pages.dev/'}],
 ['Feek Nafas','feek','Competitive programming','البرمجة التنافسية','React · TypeScript · Supabase · Codeforces API',
 'A head-to-head programming arena where players race to solve Codeforces problems. A practice mode lets them search by topic and difficulty between matches.',
 'منصة للمنافسة في حل مسائل Codeforces، مع مساحة للتدريب بين المباريات حسب الموضوع والصعوبة.',
@@ -63,7 +63,7 @@ const services=[
 ['Tech content & scripting','صناعة المحتوى وكتابة السكريبت','I turn a product or technical idea into a short Arabic video, from research and a clear script to a hands-on demo or on-camera explanation.','بحوّل فكرتك أو منتجك التقني لفيديو قصير بالعربي، من البحث وكتابة السكريبت للتجربة العملية والشرح قدام الكاميرا.'],
 ['Event video coverage','تصوير وتغطية الفعاليات','I film your event on location, from key moments on stage to candid shots behind the scenes. We agree in advance whether I’ll edit the video myself or hand the raw footage to your editor.','بحضر الفعالية وبصوّر أهم اللحظات والكواليس. بنتفق قبل التصوير إذا كنت همنتج الفيديو بنفسي أو هسلّم اللقطات الخام لفريق المونتاج عندكم.']
 ];
-const links=obj=>Object.entries(obj).map(([k,v])=>ext(k,v)).join('');
+const links=obj=>Object.entries(obj).map(([k,v])=>ext(k==='Website'?t('Visit website','افتح الموقع'):k,v)).join('');
 function openDetails(html){
  modal.innerHTML='<button class="close" aria-label="'+t('Close','إغلاق')+'">×</button>'+html;
  modal.setAttribute('aria-labelledby','detail-title');modal.showModal();modal.scrollTop=0;
