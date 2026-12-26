@@ -59,10 +59,9 @@ const reels=[
 ];
 const platforms=r=>[['Facebook','https://www.facebook.com/reel/'+r[3]+'/',r[4]],['TikTok',socials.TikTok+'/video/'+r[5],r[6]],...(r[7]?[['Instagram','https://www.instagram.com/reel/'+r[7]+'/',r[8]]]:[])];
 const services=[
-['Websites & web apps','مواقع وتطبيقات الويب','From portfolio sites to ordering systems. I design responsive pages and build the forms, accounts and workflows your visitors need.','من البورتفوليو لمواقع الطلبات، بصمم الواجهات للموبايل والكمبيوتر وبطوّر تسجيل الحسابات والنماذج وخطوات الاستخدام.'],
-['Dashboards & integrations','لوحات التحكم وربط الأنظمة','I connect interfaces to databases and APIs, build staff dashboards and automate routine checks. Think order tracking, permissions and reports.','بربط الواجهات بقواعد البيانات والخدمات الخارجية، وبطوّر لوحات لإدارة الطلبات والصلاحيات والتقارير.'],
+['Websites & web apps','تطوير المواقع وتطبيقات الويب','I build portfolio sites and web apps that work on phones and computers. For a restaurant, that can mean an online menu where customers place orders and a screen where staff track and update them.','بطوّر مواقع شخصية وتطبيقات ويب بتشتغل على الموبايل والكمبيوتر. لو عندك مطعم مثلًا، أقدر أعملك منيو أونلاين يطلب منه العميل، وشاشة لفريقك يتابع منها الطلبات ويحدّث حالتها.'],
 ['Tech content & scripting','صناعة المحتوى وكتابة السكريبت','I turn a product or technical idea into a short Arabic video, from research and a clear script to a hands-on demo or on-camera explanation.','بحوّل فكرتك أو منتجك التقني لفيديو قصير بالعربي، من البحث وكتابة السكريبت للتجربة العملية والشرح قدام الكاميرا.'],
-['Short-form video editing','مونتاج الفيديوهات القصيرة','I edit footage for Reels, Shorts and TikTok with clean cuts, Arabic captions, motion graphics and platform-ready exports.','بعمل مونتاج للريلز والشورتس وتيك توك، من اختيار اللقطات وضبط الإيقاع للترجمة العربية والموشن وتجهيز النسخ للنشر.']
+['Event video coverage','تصوير وتغطية الفعاليات','I film your event on location, from key moments on stage to candid shots behind the scenes. We agree in advance whether I’ll edit the video myself or hand the raw footage to your editor.','بحضر الفعالية وبصوّر أهم اللحظات والكواليس. بنتفق قبل التصوير إذا كنت همنتج الفيديو بنفسي أو هسلّم اللقطات الخام لفريق المونتاج عندكم.']
 ];
 const links=obj=>Object.entries(obj).map(([k,v])=>ext(k,v)).join('');
 function openDetails(html){
