@@ -84,11 +84,58 @@ const head=(a,b)=>'<h2>'+t(a,b)+'<em>.</em></h2>';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
 let reveals;
+// Relative travel within the viewport. Only sample the visible artwork, and
+// batch layout reads before updating styles so scrolling stays native.
+let travelObserver, layoutObserver, paintFrame=0;
+const inFrame=new Set();
+const clamp01=n=>Math.max(0,Math.min(n,1));
+function requestTravel(){
+ if(!paintFrame && inFrame.size)paintFrame=requestAnimationFrame(paintTravel);
+}
+function paintTravel(){
+ paintFrame=0;
+ const vh=window.innerHeight;
+ const positions=Array.from(inFrame,el=>[el,el.getBoundingClientRect()]);
+ for(const [el,box] of positions){
+  if(!box.height)continue;
+  if(el.classList.contains('hero')){
+   // Let the name linger behind the portrait as the page scrolls away.
+   const left=clamp01(-box.top/box.height);
+   el.style.setProperty('--travel',left.toFixed(4));
+   el.style.setProperty('--ink',clamp01(1-left*2.65).toFixed(3));
+  }else{
+   const progress=clamp01((vh-box.top)/(vh+box.height));
+   el.style.setProperty('--drift',(1-2*progress).toFixed(4));
+   el.style.setProperty('--fold',Math.pow(1-clamp01((vh-box.top)/Math.min(vh*.33,box.height*.88)),2).toFixed(4));
+  }
+ }
+}
+function setupTravel(){
+ travelObserver?.disconnect();
+ layoutObserver?.disconnect();
+ inFrame.clear();
+ if(reducedMotion.matches || !('IntersectionObserver' in window))return;
+ travelObserver=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(isIntersecting)inFrame.add(target);
+   else inFrame.delete(target);
+  }
+  requestTravel();
+ },{rootMargin:'96px 0px'});
+ root.querySelectorAll('.hero,.card,.reel,footer').forEach(el=>travelObserver.observe(el));
+ if('ResizeObserver' in window){
+  layoutObserver=new ResizeObserver(requestTravel);
+  layoutObserver.observe(root);
+ }
+}
+window.addEventListener('scroll',requestTravel,{passive:true});
+window.addEventListener('resize',requestTravel);
 function watchEntrance(elements){
  if(!reveals)return;
  for(const el of elements)reveals.observe(el);
 }
 function setupMotion(){
+ setupTravel();
  reveals?.disconnect();
  reveals=null;
  if(reducedMotion.matches || !('IntersectionObserver' in window))return;
@@ -105,11 +152,11 @@ function setupMotion(){
    el.classList.add('arrive');
   }
  },{rootMargin:'0px 0px 32px'});
- watchEntrance(root.querySelectorAll('.block>.row,.card:not([hidden]),.reel:not([hidden]),.split>div:first-child,#services details,#about .bio,#about article,footer>.row,footer>.links'));
+ watchEntrance(root.querySelectorAll('.block>.row,.split>div:first-child,#services details,#about .bio,#about article,footer>.row,footer>.links'));
 }
 root.addEventListener('animationend',e=>{
  if(e.target.classList.contains('arrive'))e.target.classList.remove('arrive');
- if(e.animationName==='intro-in'&&e.target.matches('.actions'))e.target.closest('.hero').classList.remove('debut');
+ if(e.animationName==='portrait-in')e.target.closest('.hero').classList.remove('debut');
 });
 reducedMotion.addEventListener('change',()=>{
  root.querySelector('.hero')?.classList.remove('debut','lit');
@@ -152,7 +199,7 @@ function render(first=false){
 <header class="row"><a class="logo" href="#top" aria-label="Paula Sameh" dir="ltr">PS${star}</a><nav id="nav">${nav()}</nav>
 <div class="tools"><button class="lang" lang="${ar?'en':'ar'}">${ar?'EN':'عربي'}</button><a class="talk" href="#contact">${t('Let’s talk','نتكلم')}${up}</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t('Menu','القائمة')}"><span></span><span></span></button></div></header>
 <main><section class="hero${first?' debut':''}">
-<h1 dir="ltr" aria-label="Paula Sameh"><img src="assets/paula-sameh.svg" alt="Paula Sameh" fetchpriority="high"></h1>
+<h1 dir="ltr" aria-label="Paula Sameh">${document.querySelector('#lettering').innerHTML}</h1>
 <div class="face">${document.querySelector('#portrait').innerHTML}</div>
 <div class="intro"><div class="location"><span></span>${t('Based in Egypt','مصر')}</div>
 <p>${t('Software developer<br>& content creator','مطوّر برمجيات<br>وصانع محتوى')}<em>.</em></p>
@@ -193,12 +240,10 @@ document.addEventListener('click',e=>{
   allReels=!allReels;button.setAttribute('aria-expanded',allReels);
   button.textContent=allReels?t('Show fewer −','عرض أقل −'):t('All videos (12) +','كل الفيديوهات (١٢) +');
   root.querySelectorAll('.reel').forEach((r,i)=>r.hidden=i>5&&!allReels);
-  if(allReels)watchEntrance(root.querySelectorAll('.reel:nth-child(n+7)'));
   if(!allReels)document.querySelector('#videos').scrollIntoView();
  }
  if(button.id==='more'){
   expanded=!expanded;showProjects();
-  if(expanded)watchEntrance(root.querySelectorAll('.card:nth-child(n+4)'));
  }
  if(button.dataset.project!=null)project(button.dataset.project);
  if(button.dataset.reel!=null)reel(button.dataset.reel);
