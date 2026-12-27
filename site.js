@@ -111,7 +111,7 @@ ${[
 ['Mentoring & competition','التدريب والمسابقات','I mentor around 15 students at ICPC AAST Aswan. Our team placed 40th on Day 7 of the 2026 ECPC qualifiers and 73rd in the national finals.','بدرّب حوالي ١٥ طالب على حل المسائل مع ICPC في الأكاديمية. فريقنا حقق المركز ٤٠ في اليوم السابع من تصفيات ECPC ٢٠٢٦ والمركز ٧٣ في النهائي.']
 ].map(([a,b,c,d])=>`<article><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}</div></section></main>
 <footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
-<div class="links">${links({...socials,Linktree:linktree})}<a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
+<div class="links">${links({...socials,Linktree:linktree})}<button id="privacy" hidden>${t('Cookie settings','إعدادات الكوكيز')}</button><a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
  showProjects()
 }
 document.addEventListener('click',e=>{
