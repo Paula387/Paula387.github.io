@@ -20,6 +20,12 @@ const projects=[
 'I built order management and connected rewards to checkout. I wrote 15 automated scenarios to check cases like tied ranks and a cancellation being processed twice.',
 'طورت شاشة الطلبات وربطت نقاط الولاء بالدفع. كتبت ١٥ سيناريو اختبار آلي، منها تعادل العملاء في الترتيب وتكرار طلب الإلغاء.',
 {'Website':'https://sushi-and-grill.pages.dev/'}],
+['GluCare','glu','Mobile health app','تطبيق صحة للموبايل','React Native · Expo · TypeScript · SQLite · Supabase',
+'GluCare lets people with diabetes scan a food barcode to check the carbohydrates in a serving and keep a history of their blood glucose readings.',
+'تطبيق موبايل بيساعد مرضى السكري يعرفوا كمية الكربوهيدرات في الحصة بمسح باركود المنتج، ويتابعوا قراءات السكر بمرور الوقت.',
+'I built the camera scanner and connected it to Open Food Facts. The app saves product details in SQLite for repeat scans and reads glucose history from Supabase.',
+'طوّرت ماسح الباركود بالكاميرا وربطته بـOpen Food Facts. استخدمت SQLite عشان بيانات المنتج تبقى متاحة لما يتعمله مسح تاني، وربطت سجل قراءات السكر بـSupabase.',
+{}],
 ['Feek Nafas','feek','Competitive programming','البرمجة التنافسية','React · TypeScript · Supabase · Codeforces API',
 'A head-to-head programming arena where players race to solve Codeforces problems. A practice mode lets them search by topic and difficulty between matches.',
 'منصة للمنافسة في حل مسائل Codeforces، مع مساحة للتدريب بين المباريات حسب الموضوع والصعوبة.',
@@ -42,6 +48,10 @@ const projects=[
 const art=k=>'<div class="art '+k+'" dir="ltr" aria-hidden="true">'+({
 fi:'<img src="assets/fi6.png" alt=""><img src="assets/fi11.png" alt=""><img src="assets/fi2.png" alt="">',
 sushi:'<b>SUSHI<br>& GRILL</b><img src="assets/sushi.png" alt="">',
+glu:`<div class="glu-name"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3C21 10 8 20 8 30a16 16 0 0 0 32 0C40 20 27 10 24 3Z" fill="#82efca"/><path d="M12 30h7l4-7 4 12 3-5h6" stroke="#10335b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>GluCare</div>
+<div class="glu-phone"><strong>Scan barcode</strong>
+<div class="reader"><div class="barcode"></div><div class="laser"></div></div>
+<div class="glu-product"><span>Nutrition</span><b>Carbohydrates</b><i></i></div></div>`,
 feek:'<img src="assets/feek.png" alt="">',
 plant:'<svg viewBox="0 0 120 120"><g fill="#cbfaa1"><path d="M58 95Q5 99 6 39Q60 39 58 95M62 76Q51 16 117 9Q121 71 62 76"/><path d="M61 109Q59 79 96 79Q92 113 61 109"/></g></svg><b>Plantify</b>',
 crypto:'<div class="cipher">0513 1702 1029 0817 1102 2310 0011 1001 1010 0101 1100 1000 0010 0101 1010 1001 0001 1001 1001 0110 1011 0100 1001 1100 1001 0000 1010 0101 0101 0010 1010 0011 1010 0111 0001 1000 1111 0100 0000 1010 0001 0001 1001 1010 0100 1001 1110 0001 0100 1100 0001</div><b>[ Crypto Tool ]</b>'})[k]+'</div>';
@@ -65,14 +75,17 @@ const services=[
 ['Content creation','صناعة المحتوى','I make short Arabic videos about software, cybersecurity and digital tools. I research the topic, write the script and present it on camera. For a product demo, I show viewers how to use the product to solve a real problem.','بقدّم فيديوهات قصيرة بالعربي عن البرمجة والأمن السيبراني والأدوات الرقمية. ببدأ بالبحث عن الفكرة، وبكتب السكريبت وبقدّمه قدام الكاميرا. ولو عندك تطبيق أو منتج تقني، بوري الجمهور إزاي يستخدمه في موقف عملي.'],
 ['Event coverage','تغطية الفعاليات','I film your event on location. Before the event, we agree on the moments you want captured, from talks and activities to audience reactions and behind-the-scenes footage. I can hand the raw footage to your team or edit it myself, depending on what we agree.','بحضر الفعالية وبصوّرها بنفسي. قبلها بنتفق على أهم اللحظات اللي محتاج توثّقها، من المحاضرات والأنشطة لتفاعل الحضور والكواليس. وحسب اتفاقنا، بسلّم اللقطات الخام لفريق المونتاج عندكم أو بمنتجها بنفسي وبسلّمك الفيديو النهائي.']
 ];
-const links=obj=>Object.entries(obj).map(([k,v])=>ext(k==='Website'?t('Visit website','افتح الموقع'):k,v)).join('');
+const links=obj=>Object.entries(obj).map(([k,v])=>ext(k,v)).join('');
 function openDetails(html){
  modal.innerHTML='<button class="close" aria-label="'+t('Close','إغلاق')+'">×</button>'+html;
  modal.setAttribute('aria-labelledby','detail-title');modal.showModal();modal.scrollTop=0;
 }
 function project(i){
  const [title,key,en,arab,tech,a,b,c,d,urls]=projects[i];
- openDetails((key==='sushi'?'<div class="art rest"><img alt="Sushi & Grill" src="assets/restaurant.png"><img src="assets/sushi.png" alt=""></div>':art(key))+'<div class="inside"><small>'+t(en,arab)+'</small><h2 id="detail-title">'+title+'</h2><p>'+t(a,b)+'</p><h3>'+t('My contribution','دوري في المشروع')+'</h3><p>'+t(c,d)+'</p><strong dir="ltr">'+tech+'</strong><div class="links">'+links(urls)+'<a href="#contact" data-inquire>'+t('Get in touch','تواصل معي')+up+'</a></div></div>');
+ const {Website,...more}=urls;
+ const visit=Website?ext(t('Visit website','افتح الموقع'),Website,'resources visit'):'';
+ const cover=key==='sushi'?'<div class="art rest"><img alt="Sushi & Grill" src="assets/restaurant.png"><img src="assets/sushi.png" alt=""></div>':art(key);
+ openDetails(cover+'<div class="inside"><div class="project-head"><div><small>'+t(en,arab)+'</small><h2 id="detail-title">'+title+'</h2></div>'+visit+'</div><p>'+t(a,b)+'</p><h3>'+t('My contribution','دوري في المشروع')+'</h3><p>'+t(c,d)+'</p><strong dir="ltr">'+tech+'</strong><div class="links">'+links(more)+'<a href="#contact" data-inquire>'+t('Get in touch','تواصل معي')+up+'</a></div></div>');
 }
 function reel(i){
  const r=reels[i];
@@ -191,7 +204,7 @@ function showProjects(){
   grid.innerHTML=projects.map(([title,k,en,arab],i)=>'<button class="card" data-project="'+i+'">'+art(k)+'<span class="caption"><i>0'+(i+1)+'</i><span><b>'+title+'</b><small>'+t(en,arab)+'</small></span>'+up+'</span></button>').join('');
  }
  for(const el of grid.querySelectorAll('.card:nth-child(n+4)'))el.hidden=!expanded;
- const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects (5)','كل المشاريع (٥)'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)
+ const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects ('+projects.length+')','كل المشاريع ('+projects.length.toLocaleString('ar-EG')+')'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)
 }
 function render(first=false){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';

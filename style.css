@@ -56,6 +56,18 @@ h2{font-size:clamp(34px,4vw,68px);line-height:1.1;letter-spacing:-.055em;font-we
 .sushi b{position:absolute;font:28cqw/.95 Poster;color:#ffe5bc;letter-spacing:-.045em;text-align:center;transform:rotate(-6deg)}
 .sushi img{width:53%;right:4%;bottom:2%;filter:drop-shadow(0 2cqw 2cqw #42090085);transform:rotate(-15deg)}.card:hover .sushi img{transform:rotate(6deg) scale(1.08)}
 .rest img:first-child{width:32%;top:6%;left:10%;border-radius:3cqw}.rest img+img{width:50%;right:4%}
+.glu{background:radial-gradient(ellipse at 80% 30%,#57baff,#2568cb 49%,#102f70);color:#fff}
+.glu-name{display:flex;align-items:center;position:absolute;left:4%;font:800 8.4cqw Manrope,sans-serif;letter-spacing:-.065em}
+.glu-name svg{width:10cqw;margin-right:1cqw}
+.glu-phone{position:absolute;right:6%;top:6%;width:37%;aspect-ratio:.5;border:.9cqw solid #091326;border-radius:6cqw;background:#11203a;box-shadow:inset 0 0 0 .32cqw #527397,1cqw 3cqw 6cqw #0a2556a6;rotate:10deg;text-align:center;font:700 2.5cqw/1.3 Manrope,sans-serif}
+.glu-phone::before{content:'';display:block;margin:1.6cqw auto 4cqw;background:#060d19;width:28%;height:2.6cqw;border-radius:8cqw}
+.reader{position:relative;width:85%;margin:5cqw auto;border-radius:2cqw;aspect-ratio:1.32;display:grid;place-items:center;background:linear-gradient(#86f4d3,#86f4d3);padding:.5cqw}
+.reader::before{content:'';position:absolute;inset:.5cqw;border-radius:1.6cqw;background:#172c49}
+.barcode{position:relative;width:83%;height:62%;border:1.45cqw solid white;border-radius:.5cqw;background:repeating-linear-gradient(90deg,#11203a 0 .4cqw,white .4cqw .8cqw,#11203a .8cqw 1cqw,white 1cqw 1.7cqw,#11203a 1.7cqw 2.6cqw,white 2.6cqw 3cqw,#11203a 3cqw 3.5cqw,white 3.5cqw 4cqw)}
+.laser{position:absolute;width:109%;height:.5cqw;background:#67ffd0;box-shadow:0 0 2cqw 1cqw #32eabc80}
+.glu-product{padding:3.2cqw 2cqw;background:#f2f8ff;border-radius:3cqw;margin:0 2cqw;text-align:left;color:#11203a}
+.glu-product span{color:#446392;font-size:2cqw;display:block}.glu-product i{display:block;border-radius:3cqw;background:linear-gradient(to right,#31ae9c 45%,#dae4ee 45%);height:1.4cqw;margin-top:2cqw}
+dialog .glu-phone{top:0;right:12%;rotate:6deg;translate:0 -4cqw}
 .feek{background:linear-gradient(130deg,#292424,#3a241c 65%,#9e4219)}.feek img{width:91%;top:10%;transform:perspective(120cqw) rotateY(-9deg) rotate(5deg);box-shadow:0 10px 40px #0009;border-radius:1cqw;border:1px solid #594233}.card:hover .feek img{transform:rotate(0); }
 .plant{background:radial-gradient(ellipse at 20% 100%,#49724b,#173d30 70%);color:#e4f5ca;font-size:1rem}.plant svg{width:23%}.plant b{font-size:12cqw;letter-spacing:-.075em}
 .crypto{background:#16102d}.cipher{position:absolute;color:#7e69ff48;font:5.5cqw/1.4 monospace;transform:rotate(-14deg);width:120%}.crypto b{font:9cqw monospace;color:#eee6ff;z-index:1}
@@ -126,6 +138,9 @@ footer .row{display:block}footer h2{font-size:18vw}.contact{width:100%;margin-to
  .card .fi img:nth-child(3){translate:0 calc(var(--drift,0) * 16%)}
  .card .sushi b{translate:calc(var(--drift,0) * -7%) 0}
  .card .sushi img{rotate:calc(var(--drift,0) * 18deg);translate:calc(var(--drift,0) * 9%) 0}
+ .card .glu .laser{translate:0 calc(var(--drift,0) * 9cqw)}
+ .card .glu-phone{translate:0 calc(var(--drift,0) * 5%);rotate:calc(9deg + var(--drift,0) * 5deg)}
+ .card .glu-name{translate:0 calc(var(--drift,0) * -15%)}
  .card .feek img{translate:0 calc(var(--drift,0) * 12%);rotate:calc(var(--drift,0) * 4deg)}
  .card .plant svg{transform-origin:50% 90%;rotate:calc(var(--drift,0) * 14deg)}
  .card .cipher{translate:0 calc(var(--drift,0) * 12%)}
@@ -169,6 +184,8 @@ footer .row{display:block}footer h2{font-size:18vw}.contact{width:100%;margin-to
   .plant svg,.cipher{transition:transform .65s var(--ease)}
   .plant svg{transform-origin:50% 90%}
   .card:hover .plant svg{transform:rotate(-6deg) scale(1.12)}
+  .glu-phone{transition:transform .55s var(--ease)}
+  .card:hover .glu-phone{transform:translateY(-4%) rotate(-5deg)}
   .card:hover .cipher{transform:rotate(-10deg) translateY(-6%)}
   footer h2 .icon{transition:transform .6s var(--ease)}
   footer h2:hover .icon{transform:rotate(135deg)}
@@ -196,3 +213,8 @@ footer .row{display:block}footer h2{font-size:18vw}.contact{width:100%;margin-to
 @keyframes panel-in{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.project-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.inside .project-head h2{margin-bottom:0}
+.project-head .visit{font-size:17px;justify-content:center;min-height:52px;padding:12px 24px;gap:12px}
+.visit .icon{width:22px;height:22px}
+@media(max-width:560px){.project-head .visit{width:100%}}
