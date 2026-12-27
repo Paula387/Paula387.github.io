@@ -233,7 +233,10 @@ function showProjects(){
   }).join('');
  }
  for(const el of grid.querySelectorAll('.card:nth-child(n+4)'))el.hidden=!expanded;
- const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects ('+projects.length+')','كل المشاريع ('+projects.length.toLocaleString('ar-EG')+')'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)
+ const btn=document.querySelector('#more');
+ const count=projects.length.toLocaleString(ar?'ar-EG':'en');
+ btn.querySelector('span').textContent=expanded?t('Show fewer','عرض أقل'):t('Show all projects','عرض كل المشاريع')+' ('+count+')';
+ btn.setAttribute('aria-expanded',expanded);
 }
 function render(first=false){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
@@ -248,7 +251,7 @@ function render(first=false){
 <div class="actions">${resources()}<a href="#work" class="see">${t('My work','شغلي')} ↓</a></div></div>
 <div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS • WATCH MY REELS • </textPath></text></svg><i></i></a>
 <div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
-<section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"></button></div><div id="cards" class="cards"></div></section>
+<section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"><span></span><i aria-hidden="true"></i></button></div><div id="cards" class="cards"></div></section>
 <section class="block" id="videos"><div class="row">${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div>
 <div class="reels" id="gallery">${reels.map((r,i)=>`<button class="reel" ${i>5&&!allReels?"hidden":""} data-reel="${i}"><span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt=""><span class="play">▶</span><b dir="ltr">${r[4]}</b></span><strong>${t(r[1],r[2])}</strong></button>`).join('')}</div>
 <div class="links socials"><button class="talk" id="moreVids" aria-controls="gallery" aria-expanded="${allReels}">${allReels?t("Show fewer −","عرض أقل −"):t("All videos (12) +","كل الفيديوهات (١٢) +")}</button>${resources()}${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
