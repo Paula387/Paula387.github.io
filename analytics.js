@@ -16,6 +16,12 @@
     options.campaign_source = via;
     options.campaign_medium = ['github','linktree'].includes(via) ? 'referral' : 'social';
     options.campaign_name = via === 'whatsapp' ? 'share' : 'bio';
+    // The Google tag can send its first page_view before per-stream config.
+    const campaign = new URL(location.origin);
+    campaign.searchParams.set('utm_source', via);
+    campaign.searchParams.set('utm_medium', options.campaign_medium);
+    campaign.searchParams.set('utm_campaign', options.campaign_name);
+    options.page_location = campaign.href;
   }
 
   let choice, loaded = false;
@@ -41,6 +47,7 @@
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('set', options);
     gtag('js', new Date());
     gtag('config', id, options);
     const tag = document.createElement('script');
