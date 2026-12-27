@@ -49,9 +49,30 @@ const art=k=>'<div class="art '+k+'" dir="ltr" aria-hidden="true">'+({
 fi:'<img src="assets/fi6.png" alt=""><img src="assets/fi11.png" alt=""><img src="assets/fi2.png" alt="">',
 sushi:'<b>SUSHI<br>& GRILL</b><img src="assets/sushi.png" alt="">',
 glu:`<div class="glu-name"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3C21 10 8 20 8 30a16 16 0 0 0 32 0C40 20 27 10 24 3Z" fill="#82efca"/><path d="M12 30h7l4-7 4 12 3-5h6" stroke="#10335b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>GluCare</div>
-<div class="glu-phone"><strong>Scan barcode</strong>
-<div class="reader"><div class="barcode"></div><div class="laser"></div></div>
-<div class="glu-product"><span>Nutrition</span><b>Carbohydrates</b><i></i></div></div>`,
+<div class="glu-phone">
+<svg viewBox="0 0 360 700" fill="#17263c" font-family="Manrope,sans-serif" font-weight="800">
+ <text x="29" y="30" font-size="15">9:41</text>
+ <rect x="133" y="10" width="94" height="25" rx="13" fill="#080d15"/>
+ <path d="M289 29v-4h4v4zm6 0v-8h4v8zm6 0V17h4v12z"/><rect x="313" y="18" width="20" height="10" rx="3"/>
+ <text x="22" y="74" font-size="28">Good morning</text>
+ <g fill="white"><rect x="16" y="94" width="328" height="336" rx="26"/><rect x="16" y="444" width="328" height="88" rx="24"/></g>
+ <text x="36" y="129" fill="#6b819c" font-size="14">DAILY CARB INTAKE</text>
+ <text x="324" y="129" fill="#3899fc" text-anchor="end" font-size="14">56% of goal</text>
+ <g fill="none" stroke-width="15" transform="rotate(-90 180 236)">
+  <circle cx="180" cy="236" r="86" stroke="#eaf1f8"/>
+  <circle class="intake" cx="180" cy="236" r="86" pathLength="100" stroke-dasharray="56 100" stroke-linecap="round" stroke="#48a6ff"/>
+ </g>
+ <g text-anchor="middle"><text x="180" y="241" font-size="52">84g</text><text x="180" y="268" font-size="17" fill="#8096af">of 150g</text></g>
+ <rect x="32" y="346" width="94" height="68" rx="16" fill="#eff8ff"/>
+ <rect x="133" y="346" width="94" height="68" rx="16" fill="#edfcf4"/>
+ <rect x="234" y="346" width="94" height="68" rx="16" fill="#fff7e9"/>
+ <g font-size="12" fill="#69839e"><text x="42" y="368">REMAINING</text><text x="146" y="368">MEALS</text><text x="247" y="368">INSULIN</text></g>
+ <g font-size="26"><text x="42" y="399" fill="#409dff">66g</text><text x="146" y="399" fill="#42bf91">3</text><text x="247" y="399" fill="#f4a021">8u</text></g>
+ <text x="37" y="474" font-size="14" fill="#69839e">LAST BLOOD GLUCOSE</text>
+ <text x="37" y="512" font-size="32" fill="#43c493">118</text><text x="99" y="511" font-size="15" fill="#7891a6">mg/dL</text>
+ <circle cx="296" cy="488" r="23" fill="#48a6ff"/><path d="M285 488h22m-11-11v22" stroke="white" stroke-linecap="round" stroke-width="4"/>
+ <text x="22" y="572" font-size="20">Recent Activity</text>
+</svg></div>`,
 feek:'<img src="assets/feek.png" alt="">',
 plant:'<svg viewBox="0 0 120 120"><g fill="#cbfaa1"><path d="M58 95Q5 99 6 39Q60 39 58 95M62 76Q51 16 117 9Q121 71 62 76"/><path d="M61 109Q59 79 96 79Q92 113 61 109"/></g></svg><b>Plantify</b>',
 crypto:'<div class="cipher">0513 1702 1029 0817 1102 2310 0011 1001 1010 0101 1100 1000 0010 0101 1010 1001 0001 1001 1001 0110 1011 0100 1001 1100 1001 0000 1010 0101 0101 0010 1010 0011 1010 0111 0001 1000 1111 0100 0000 1010 0001 0001 1001 1010 0100 1001 1110 0001 0100 1100 0001</div><b>[ Crypto Tool ]</b>'})[k]+'</div>';
@@ -201,7 +222,13 @@ function lightHero(hero){
 function showProjects(){
  const grid=root.querySelector('.cards');
  if(!grid.children.length){
-  grid.innerHTML=projects.map(([title,k,en,arab],i)=>'<button class="card" data-project="'+i+'">'+art(k)+'<span class="caption"><i>0'+(i+1)+'</i><span><b>'+title+'</b><small>'+t(en,arab)+'</small></span>'+up+'</span></button>').join('');
+  grid.innerHTML=projects.map(([title,k,en,arab,...info],i)=>{
+   const {Website}=info.at(-1);
+   const visit=Website?ext(t('Visit website','افتح الموقع')+'<span class="sr-title"> '+title+'</span>',Website,'resources card-visit'):'';
+   return `<article class="card">${art(k)}<div class="caption">
+    <button data-project="${i}" aria-haspopup="dialog"><i>0${i+1}</i><span><b>${title}</b><small>${t(en,arab)}</small></span>${Website?'':up}</button>
+    ${visit}</div></article>`;
+  }).join('');
  }
  for(const el of grid.querySelectorAll('.card:nth-child(n+4)'))el.hidden=!expanded;
  const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects ('+projects.length+')','كل المشاريع ('+projects.length.toLocaleString('ar-EG')+')'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)

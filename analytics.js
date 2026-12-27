@@ -83,7 +83,10 @@
     }
     if (el.dataset.consent) return choose(el.dataset.consent);
     if (!loaded || choice !== 'yes') return;
-    if (el.dataset.project != null) {
+    if (el.matches('.card-visit')) {
+      const index = el.closest('.card').querySelector('[data-project]').dataset.project;
+      send('visit_' + slug(projects[index][0]));
+    } else if (el.dataset.project != null) {
       current = slug(projects[el.dataset.project][0]);
       send('project_' + current);
     } else if (el.dataset.reel != null) {
