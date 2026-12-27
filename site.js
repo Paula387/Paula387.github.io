@@ -80,16 +80,78 @@ function reel(i){
 }
 const nav=()=>[['work','Projects','المشاريع'],['videos','Videos','الفيديوهات'],['services','Services','الخدمات'],['about','About','عني']].map(([id,a,b])=>'<a href="#'+id+'">'+t(a,b)+'</a>').join('');
 const head=(a,b)=>'<h2>'+t(a,b)+'<em>.</em></h2>';
+// Only animate things that come into view. Content stays visible without JS motion support.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+let reveals;
+function watchEntrance(elements){
+ if(!reveals)return;
+ for(const el of elements)reveals.observe(el);
+}
+function setupMotion(){
+ reveals?.disconnect();
+ reveals=null;
+ if(reducedMotion.matches || !('IntersectionObserver' in window))return;
+ reveals=new IntersectionObserver((entries,observer)=>{
+  const delays=new Map();
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const el=entry.target;
+   observer.unobserve(el);
+   if(entry.boundingClientRect.top<0 || el.matches(':focus-within'))continue;
+   const count=delays.get(el.parentElement)||0;
+   delays.set(el.parentElement,count+1);
+   el.style.setProperty('--wait',Math.min(count,4)*55+'ms');
+   el.classList.add('arrive');
+  }
+ },{rootMargin:'0px 0px 32px'});
+ watchEntrance(root.querySelectorAll('.block>.row,.card:not([hidden]),.reel:not([hidden]),.split>div:first-child,#services details,#about .bio,#about article,footer>.row,footer>.links'));
+}
+root.addEventListener('animationend',e=>{
+ if(e.target.classList.contains('arrive'))e.target.classList.remove('arrive');
+ if(e.animationName==='intro-in'&&e.target.matches('.actions'))e.target.closest('.hero').classList.remove('debut');
+});
+reducedMotion.addEventListener('change',()=>{
+ root.querySelector('.hero')?.classList.remove('debut','lit');
+ root.querySelectorAll('.arrive').forEach(el=>el.classList.remove('arrive'));
+ setupMotion();
+});
+// The light follows a mouse, while the lettering and mobile portrait stay aligned.
+function lightHero(hero){
+ let frame=0, x, y;
+ hero.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse'||!finePointer.matches||reducedMotion.matches)return;
+  x=event.clientX;
+  y=event.clientY;
+  if(frame)return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   const bounds=hero.getBoundingClientRect();
+   hero.style.setProperty('--x',(x-bounds.left-bounds.width/2)*.68+'px');
+   hero.style.setProperty('--y',(y-bounds.top-bounds.height/2)*.8+'px');
+   hero.classList.add('lit');
+  });
+ });
+ hero.addEventListener('pointerleave',()=>{
+  cancelAnimationFrame(frame);
+  frame=0;
+  hero.classList.remove('lit');
+ });
+}
 function showProjects(){
- document.querySelector('.cards').innerHTML=projects.slice(0,expanded?5:3).map(([title,k,en,arab],i)=>'<button class="card" data-project="'+i+'">'+art(k)+'<span class="caption"><i>0'+(i+1)+'</i><span><b>'+title+'</b><small>'+t(en,arab)+'</small></span>'+up+'</span></button>').join('');
+ const grid=root.querySelector('.cards');
+ if(!grid.children.length){
+  grid.innerHTML=projects.map(([title,k,en,arab],i)=>'<button class="card" data-project="'+i+'">'+art(k)+'<span class="caption"><i>0'+(i+1)+'</i><span><b>'+title+'</b><small>'+t(en,arab)+'</small></span>'+up+'</span></button>').join('');
+ }
+ for(const el of grid.querySelectorAll('.card:nth-child(n+4)'))el.hidden=!expanded;
  const btn=document.querySelector('#more');btn.innerHTML=(expanded?t('Show fewer','عرض أقل'):t('All projects (5)','كل المشاريع (٥)'))+'<span>'+(expanded?'−':'+')+'</span>';btn.setAttribute('aria-expanded',expanded)
 }
-function render(){
+function render(first=false){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
  root.innerHTML=`
 <header class="row"><a class="logo" href="#top" aria-label="Paula Sameh" dir="ltr">PS${star}</a><nav id="nav">${nav()}</nav>
 <div class="tools"><button class="lang" lang="${ar?'en':'ar'}">${ar?'EN':'عربي'}</button><a class="talk" href="#contact">${t('Let’s talk','نتكلم')}${up}</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t('Menu','القائمة')}"><span></span><span></span></button></div></header>
-<main><section class="hero">
+<main><section class="hero${first?' debut':''}">
 <h1 dir="ltr" aria-label="Paula Sameh"><img src="assets/paula-sameh.svg" alt="Paula Sameh" fetchpriority="high"></h1>
 <div class="face">${document.querySelector('#portrait').innerHTML}</div>
 <div class="intro"><div class="location"><span></span>${t('Based in Egypt','مصر')}</div>
@@ -112,7 +174,9 @@ ${[
 ].map(([a,b,c,d])=>`<article><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}</div></section></main>
 <footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
 <div class="links">${links({...socials,Linktree:linktree})}<button id="privacy" hidden>${t('Cookie settings','إعدادات الكوكيز')}</button><a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
- showProjects()
+ showProjects();
+ lightHero(root.querySelector('.hero'));
+ setupMotion();
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('button,a');
@@ -129,14 +193,18 @@ document.addEventListener('click',e=>{
   allReels=!allReels;button.setAttribute('aria-expanded',allReels);
   button.textContent=allReels?t('Show fewer −','عرض أقل −'):t('All videos (12) +','كل الفيديوهات (١٢) +');
   root.querySelectorAll('.reel').forEach((r,i)=>r.hidden=i>5&&!allReels);
+  if(allReels)watchEntrance(root.querySelectorAll('.reel:nth-child(n+7)'));
   if(!allReels)document.querySelector('#videos').scrollIntoView();
  }
- if(button.id==='more'){expanded=!expanded;showProjects()}
+ if(button.id==='more'){
+  expanded=!expanded;showProjects();
+  if(expanded)watchEntrance(root.querySelectorAll('.card:nth-child(n+4)'));
+ }
  if(button.dataset.project!=null)project(button.dataset.project);
  if(button.dataset.reel!=null)reel(button.dataset.reel);
  if(button.matches('.close,[data-inquire]'))modal.close()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.querySelector('.opened'))root.querySelector('.menu').click()});
-render();
+render(!location.hash);
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
