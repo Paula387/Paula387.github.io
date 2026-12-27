@@ -219,6 +219,15 @@ function lightHero(hero){
   hero.classList.remove('lit');
  });
 }
+function updateToggle(id,open,total,label){
+ const btn=document.getElementById(id);
+ const count=total.toLocaleString(ar?'ar-EG':'en');
+ btn.querySelector('span').textContent=open?t('Show fewer','عرض أقل'):label+' ('+count+')';
+ btn.setAttribute('aria-expanded',open);
+}
+function updateVideoToggle(){
+ updateToggle('moreVids',allReels,reels.length,t('Show all videos','عرض كل الفيديوهات'));
+}
 function showProjects(){
  const grid=root.querySelector('.cards');
  if(!grid.children.length){
@@ -233,10 +242,7 @@ function showProjects(){
   }).join('');
  }
  for(const el of grid.querySelectorAll('.card:nth-child(n+4)'))el.hidden=!expanded;
- const btn=document.querySelector('#more');
- const count=projects.length.toLocaleString(ar?'ar-EG':'en');
- btn.querySelector('span').textContent=expanded?t('Show fewer','عرض أقل'):t('Show all projects','عرض كل المشاريع')+' ('+count+')';
- btn.setAttribute('aria-expanded',expanded);
+ updateToggle('more',expanded,projects.length,t('Show all projects','عرض كل المشاريع'));
 }
 function render(first=false){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
@@ -251,10 +257,10 @@ function render(first=false){
 <div class="actions">${resources()}<a href="#work" class="see">${t('My work','شغلي')} ↓</a></div></div>
 <div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS • WATCH MY REELS • </textPath></text></svg><i></i></a>
 <div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
-<section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button id="more" aria-controls="cards"><span></span><i aria-hidden="true"></i></button></div><div id="cards" class="cards"></div></section>
-<section class="block" id="videos"><div class="row">${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div>
+<section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button class="expand-list" id="more" aria-controls="cards"><span></span><i aria-hidden="true"></i></button></div><div id="cards" class="cards"></div></section>
+<section class="block" id="videos"><div class="row"><div>${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div><button class="expand-list" id="moreVids" aria-controls="gallery"><span></span><i aria-hidden="true"></i></button></div>
 <div class="reels" id="gallery">${reels.map((r,i)=>`<button class="reel" ${i>5&&!allReels?"hidden":""} data-reel="${i}"><span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt=""><span class="play">▶</span><b dir="ltr">${r[4]}</b></span><strong>${t(r[1],r[2])}</strong></button>`).join('')}</div>
-<div class="links socials"><button class="talk" id="moreVids" aria-controls="gallery" aria-expanded="${allReels}">${allReels?t("Show fewer −","عرض أقل −"):t("All videos (12) +","كل الفيديوهات (١٢) +")}</button>${resources()}${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
+<div class="links socials">${resources()}${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
 <section class="block split" id="services"><div>${head('Services','خدماتي')}<p>${t('Have a project in mind?','عندك فكرة مشروع؟')}</p>${ext(t('Tell me about it','احكيلي عنها'),wa,'underline')}</div>
 <div>${services.map(([en,arab,a,b],i)=>`<details ${i===0?'open':''}><summary><i>0${i+1}</i>${t(en,arab)}<span></span></summary><p>${t(a,b)}</p>${ext(t('Ask about this service','اسأل عن الخدمة'),wa+'?text='+encodeURIComponent(t('Hi Paula, I’d like to discuss ','أهلاً يا بولا، حابب أتكلم معاك عن ')+t(en,arab)),'service-link')}</details>`).join('')}</div></section>
 <section class="block split" id="about"><div>${head('About me','عنّي')}<a class="talk" download href="Paula-Sameh-CV.pdf">${t('Download CV','تحميل السيرة الذاتية')} ↓</a></div>
@@ -273,6 +279,7 @@ ${[
 <footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
 <div class="links">${links({...socials,Linktree:linktree})}<button id="privacy" hidden>${t('Cookie settings','إعدادات الكوكيز')}</button><a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
  showProjects();
+ updateVideoToggle();
  lightHero(root.querySelector('.hero'));
  setupMotion();
 }
@@ -288,10 +295,8 @@ document.addEventListener('click',e=>{
   try{const u=new URL(location.href);u.hash='';if(ar)u.searchParams.set('lang','ar');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch{}
  }
  if(button.id==='moreVids'){
-  allReels=!allReels;button.setAttribute('aria-expanded',allReels);
-  button.textContent=allReels?t('Show fewer −','عرض أقل −'):t('All videos (12) +','كل الفيديوهات (١٢) +');
+  allReels=!allReels;updateVideoToggle();
   root.querySelectorAll('.reel').forEach((r,i)=>r.hidden=i>5&&!allReels);
-  if(!allReels)document.querySelector('#videos').scrollIntoView();
  }
  if(button.id==='more'){
   expanded=!expanded;showProjects();
