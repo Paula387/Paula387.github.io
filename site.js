@@ -223,10 +223,12 @@ function showProjects(){
  const grid=root.querySelector('.cards');
  if(!grid.children.length){
   grid.innerHTML=projects.map(([title,k,en,arab,...info],i)=>{
-   const {Website}=info.at(-1);
-   const visit=Website?ext(t('Visit website','افتح الموقع')+'<span class="sr-title"> '+title+'</span>',Website,'resources card-visit'):'';
+   const {Website,GitHub}=info.at(-1);
+   const url=Website||GitHub;
+   const label=Website?t('Visit website','افتح الموقع'):t('View on GitHub','افتح GitHub');
+   const visit=url?ext(label+'<span class="sr-title"> '+title+'</span>',url,'resources card-visit'):'';
    return `<article class="card">${art(k)}<div class="caption">
-    <button data-project="${i}" aria-haspopup="dialog"><i>0${i+1}</i><span><b>${title}</b><small>${t(en,arab)}</small></span>${Website?'':up}</button>
+    <button data-project="${i}" aria-haspopup="dialog"><i>0${i+1}</i><span><b>${title}</b><small>${t(en,arab)}</small></span>${url?'':up}</button>
     ${visit}</div></article>`;
   }).join('');
  }
@@ -255,9 +257,15 @@ function render(first=false){
 <section class="block split" id="about"><div>${head('About me','عنّي')}<a class="talk" download href="Paula-Sameh-CV.pdf">${t('Download CV','تحميل السيرة الذاتية')} ↓</a></div>
 <div><p class="bio">${t('I’m Paula, a computer science student at AASTMT in Aswan. I develop software, study cybersecurity and make Arabic videos about what I learn along the way.','أنا بولا سامح، طالب علوم حاسب في الأكاديمية العربية بأسوان. بشتغل في تطوير البرمجيات، وبدرس الأمن السيبراني وبشارك اللي بتعلمه في فيديوهات بالعربي.')}</p>
 ${[
-['Software & data','البرمجيات والبيانات','React, Next.js, TypeScript, Python, Java and SQL. I trained in data analysis with DEPI and use Power BI and Excel to explore and present data.','بشتغل بـ React وNext.js وTypeScript وPython وJava وSQL. اتدربت على تحليل البيانات في مبادرة رواد مصر الرقمية وبستخدم Power BI وExcel.'],
-['Cybersecurity & IT','الأمن السيبراني','Google Cybersecurity Certificate, 2026. At EVA Pharma I worked with Windows Server and Active Directory. I also lead security workshops for 30–40 students at GDG on Campus.','حصلت على شهادة جوجل في الأمن السيبراني في ٢٠٢٦. اتدربت في إيفا فارما على Windows Server وActive Directory، وبقدم ورش توعية لـ٣٠ لحد ٤٠ طالب مع GDG.'],
-['Mentoring & competition','التدريب والمسابقات','I mentor around 15 students at ICPC AAST Aswan. Our team placed 40th on Day 7 of the 2026 ECPC qualifiers and 73rd in the national finals.','بدرّب حوالي ١٥ طالب على حل المسائل مع ICPC في الأكاديمية. فريقنا حقق المركز ٤٠ في اليوم السابع من تصفيات ECPC ٢٠٢٦ والمركز ٧٣ في النهائي.']
+['Software & Data','البرمجيات وتحليل البيانات',
+'I build web applications with React, Next.js, and TypeScript, and mobile apps with React Native and Flutter. I also work with Python, Java, and SQL. Trained in data analysis through the Digital Egypt Pioneers Initiative (DEPI), I use Power BI and Excel to explore data and present insights.',
+'بطوّر تطبيقات ويب باستخدام React وNext.js وTypeScript، وتطبيقات موبايل باستخدام React Native وFlutter. بشتغل كمان بـPython وJava وSQL. اتدربت على تحليل البيانات في مبادرة رواد مصر الرقمية (DEPI)، وبستخدم Power BI وExcel عشان أستكشف البيانات وأعرض النتائج.'],
+['Cybersecurity & IT','الأمن السيبراني وتكنولوجيا المعلومات',
+'I hold the Google Cybersecurity Professional Certificate (2026). As an IT intern at EVA Pharma, I trained in networking, cybersecurity, and Windows Server and Active Directory administration, and explored how AI can automate routine IT tasks. I also interned in Technology & Risk at CIB, studying risks in AI and digital banking, and I lead security workshops for 30–40 students at GDG on Campus.',
+'حصلت على شهادة Google Cybersecurity Professional Certificate في ٢٠٢٦. في تدريب الـIT في إيفا فارما، اتدربت على الشبكات والأمن السيبراني وإدارة Windows Server وActive Directory، واتعرّفت على إزاي أستخدم الذكاء الاصطناعي لأتمتة المهام اليومية. وفي تدريب التكنولوجيا والمخاطر في CIB، درست مخاطر الذكاء الاصطناعي والخدمات البنكية الرقمية. وبقدّم ورش عن الأمن السيبراني لـ٣٠ إلى ٤٠ طالب في GDG on Campus.'],
+['Mentoring & Competitive Programming','التدريب والبرمجة التنافسية',
+"As a Technical Mentor at ICPC AAST Aswan, I mentor around 15 students in algorithms and data structures. I'm also an ECPC 2026 Finalist, with my team placing 73rd in the national finals.",
+'بدرّب حوالي ١٥ طالب على الخوارزميات وهياكل البيانات في ICPC AAST Aswan. اتأهلت مع فريقي لنهائي مسابقة البرمجة المصرية ECPC ٢٠٢٦، وحققنا المركز الـ٧٣ على مستوى مصر.']
 ].map(([a,b,c,d])=>`<article><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('')}</div></section></main>
 <footer id="contact"><div class="row"><h2>${t('Let’s talk','نتكلم')}${star}</h2><div class="contact"><a href="mailto:${mail}">${mail}${up}</a><a href="tel:+201064466757"><bdi dir="ltr">+20 106 446 6757</bdi>${up}</a>${ext('WhatsApp',wa)}</div></div>
 <div class="links">${links({...socials,Linktree:linktree})}<button id="privacy" hidden>${t('Cookie settings','إعدادات الكوكيز')}</button><a class="back" href="#top">${t('Back to top','للأعلى')} ↑</a></div></footer>`;
