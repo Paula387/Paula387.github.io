@@ -84,19 +84,19 @@ const reels=[
 ['ai','AI beyond the job market','الذكاء الاصطناعي وسوق العمل','1402731668451256','10,628','7684254037167934741','3,766'],
 ['uni','A day with Rally Society','يوم مع الجامعة وRally Society','988057963912951','6,989','7710290603950624020','572'],
 ['day','ECPC Day 7 vlog','يوم التصفيات في ECPC','1799873544533266','13,986','7676389944213900565','1,589'],
-['tesla','Tesla and the OAuth flaw','ثغرة OAuth في تسلا',null,null,null,null,'DZP7xspM51Q','2,658'],
+['tesla','Tesla and the OAuth flaw','ثغرة OAuth في تسلا','https://www.facebook.com/share/r/1D58otZzWx/',null,'7612755558440914196',null,'DZP7xspM51Q','2,658'],
 ['sys','Our first working system','أول سيستم نعمله','1331772225579782','5,805','7697374890617294100','2,465','DekaohDgBil','3,484'],
 ['human','The human side of security','العنصر البشري في الأمن السيبراني','1664780438483889','2,930','7709177437678095637','588','Df2VnOHTG23','2,064'],
-['csmistakes','Mistakes CS students make','غلطات طلبة حاسبات',null,null,null,null,'DcjOL_kQdFf','3,673'],
+['csmistakes','Mistakes CS students make','غلطات طلبة حاسبات','https://www.facebook.com/share/r/1AKX9fxw85/',null,'7678752410654772501',null,'DcjOL_kQdFf','3,673'],
 ['phone','New number, old accounts','غيّرت رقمك؟ راجع حساباتك','2144089289646693','791','7706962941655944468','988','Dfm1Z7CgD8i','1,392']
 ];
 const platforms=([,,,fb,fbViews,tt,ttViews,ig,igViews])=>[
- fb&&['Facebook','https://www.facebook.com/reel/'+fb+'/',fbViews],
+ fb&&['Facebook',fb.startsWith('http')?fb:'https://www.facebook.com/reel/'+fb+'/',fbViews],
  tt&&['TikTok',socials.TikTok+'/video/'+tt,ttViews],
  ig&&['Instagram','https://www.instagram.com/reel/'+ig+'/',igViews]
 ].filter(Boolean);
 function reelCard(r,i){
- const [source,,views]=platforms(r)[0];
+ const [source,,views]=platforms(r).find(p=>p[2])||platforms(r)[0];
  return `<button class="reel" ${i>5&&!allReels?'hidden':''} data-reel="${i}">
   <span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt="">
    <span class="play" aria-hidden="true">▶</span>
@@ -123,7 +123,7 @@ function project(i){
 function reel(i){
  const r=reels[i];
  const channels=platforms(r);
- openDetails('<div class="vid'+(channels.length===1?' single':'')+'"><img src="assets/cover-'+r[0]+'.jpg" alt=""><div class="inside"><small>'+t('Watch on','شاهد على')+'</small><h2 id="detail-title">'+t(r[1],r[2])+'</h2>'+channels.map(([n,url,count])=>ext(n+' <span>'+count+' '+t('views','مشاهدة')+'</span>',url,'platform')).join('')+'</div></div>')
+ openDetails('<div class="vid'+(channels.length===1?' single':'')+'"><img src="assets/cover-'+r[0]+'.jpg" alt=""><div class="inside"><small>'+t('Watch on','شاهد على')+'</small><h2 id="detail-title">'+t(r[1],r[2])+'</h2>'+channels.map(([n,url,count])=>ext(n+(count?' <span>'+count+' '+t('views','مشاهدة')+'</span>':''),url,'platform')).join('')+'</div></div>')
 }
 const nav=()=>[['work','Projects','المشاريع'],['videos','Videos','الفيديوهات'],['services','Services','الخدمات'],['about','About','عني']].map(([id,a,b])=>'<a href="#'+id+'">'+t(a,b)+'</a>').join('');
 const head=(a,b)=>'<h2>'+t(a,b)+'<em>.</em></h2>';
