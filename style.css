@@ -99,7 +99,6 @@ dialog .glu-phone{width:36%;top:2%;right:14%;rotate:6deg}
 .reels{display:grid;grid-template-columns:repeat(6,1fr);gap:1.25vw}.reel{align-self:start}.cover{display:block;position:relative;overflow:hidden;aspect-ratio:9/15;border-radius:5px;background:#211d1c}
 .cover img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.reel:hover img{transform:scale(1.055)}
 .cover:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 52%,#000c)}
-.cover b .icon{width:.9em;height:.9em;margin-right:.24em;vertical-align:-.08em}
 .cover b,.play{position:absolute;z-index:1}.cover b{bottom:5%;left:8%;font-size:clamp(18px,1.6vw,28px);color:white}.play{top:6%;right:8%;width:21%;font-size:12px;padding-left:2px;background:#100c0caa;border:1px solid #ffffff80}.reel:hover .play{background:var(--red)}
 .reel strong{display:block;margin-top:12px;font-size:clamp(14px,1.1vw,18px);line-height:1.38}
 .links{flex-wrap:wrap;gap:16px 27px;font-size:14px;font-weight:700}.links a,.underline,.service-link{gap:7px}.socials{margin-top:36px}.split{display:grid;grid-template-columns:39% 1fr}

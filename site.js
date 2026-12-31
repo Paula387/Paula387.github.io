@@ -97,13 +97,10 @@ const platforms=([,,,fb,fbViews,tt,ttViews,ig,igViews])=>[
 ].filter(Boolean);
 function reelCard(r,i){
  const [source,,views]=platforms(r)[0];
- const instagram=source==='Instagram';
- const mark=instagram?'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>':'';
- // Instagram preview images already include a centered play icon.
  return `<button class="reel" ${i>5&&!allReels?'hidden':''} data-reel="${i}">
   <span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt="">
-   ${instagram?'':'<span class="play" aria-hidden="true">▶</span>'}
-   <b dir="ltr"><span class="sr-title">${source} </span>${mark}${views}</b>
+   <span class="play" aria-hidden="true">▶</span>
+   <b dir="ltr"><span class="sr-title">${source} </span>${views}</b>
   </span><strong>${t(r[1],r[2])}</strong></button>`;
 }
 const services=[
