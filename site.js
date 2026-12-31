@@ -84,13 +84,28 @@ const reels=[
 ['ai','AI beyond the job market','الذكاء الاصطناعي وسوق العمل','1402731668451256','10,628','7684254037167934741','3,766'],
 ['uni','A day with Rally Society','يوم مع الجامعة وRally Society','988057963912951','6,989','7710290603950624020','572'],
 ['day','ECPC Day 7 vlog','يوم التصفيات في ECPC','1799873544533266','13,986','7676389944213900565','1,589'],
-['lead','Meeting tech leads','لقاء مع قادة الفرق التقنية','1080160101075450','7,813','7677927119279721748','1,004'],
+['tesla','Tesla and the OAuth flaw','ثغرة OAuth في تسلا',null,null,null,null,'DZP7xspM51Q','2,658'],
 ['sys','Our first working system','أول سيستم نعمله','1331772225579782','5,805','7697374890617294100','2,465','DekaohDgBil','3,484'],
 ['human','The human side of security','العنصر البشري في الأمن السيبراني','1664780438483889','2,930','7709177437678095637','588','Df2VnOHTG23','2,064'],
-['secure','Security checks for AI code','تأمين الكود المكتوب بالذكاء الاصطناعي','1941935996963760','1,210','7713356835176107284','431','DgSL7KqganO','5,712'],
+['csmistakes','Mistakes CS students make','غلطات طلبة حاسبات',null,null,null,null,'DcjOL_kQdFf','3,673'],
 ['phone','New number, old accounts','غيّرت رقمك؟ راجع حساباتك','2144089289646693','791','7706962941655944468','988','Dfm1Z7CgD8i','1,392']
 ];
-const platforms=r=>[['Facebook','https://www.facebook.com/reel/'+r[3]+'/',r[4]],['TikTok',socials.TikTok+'/video/'+r[5],r[6]],...(r[7]?[['Instagram','https://www.instagram.com/reel/'+r[7]+'/',r[8]]]:[])];
+const platforms=([,,,fb,fbViews,tt,ttViews,ig,igViews])=>[
+ fb&&['Facebook','https://www.facebook.com/reel/'+fb+'/',fbViews],
+ tt&&['TikTok',socials.TikTok+'/video/'+tt,ttViews],
+ ig&&['Instagram','https://www.instagram.com/reel/'+ig+'/',igViews]
+].filter(Boolean);
+function reelCard(r,i){
+ const [source,,views]=platforms(r)[0];
+ const instagram=source==='Instagram';
+ const mark=instagram?'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>':'';
+ // Instagram preview images already include a centered play icon.
+ return `<button class="reel" ${i>5&&!allReels?'hidden':''} data-reel="${i}">
+  <span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt="">
+   ${instagram?'':'<span class="play" aria-hidden="true">▶</span>'}
+   <b dir="ltr"><span class="sr-title">${source} </span>${mark}${views}</b>
+  </span><strong>${t(r[1],r[2])}</strong></button>`;
+}
 const services=[
 ['Software development','تطوير البرمجيات','I build custom software for individuals and businesses. Most of my work is on websites and web apps, but I also develop desktop programs, management systems and tools that automate repetitive tasks. For example, I can build an ordering system that lets customers order online and staff track each order through delivery.','بطوّر برامج للأفراد والشركات حسب احتياجاتهم. أغلب شغلي مواقع وتطبيقات ويب، وبطوّر كمان برامج للكمبيوتر وأنظمة للإدارة وأدوات بتنفّذ المهام المتكررة تلقائيًا. لو عندك مطعم مثلًا، أقدر أعملك نظام يخلي العميل يطلب أونلاين وفريقك يتابع الطلب لحد التسليم.'],
 ['Content creation','صناعة المحتوى','I make short Arabic videos about software, cybersecurity and digital tools. I research the topic, write the script and present it on camera. For a product demo, I show viewers how to use the product to solve a real problem.','بقدّم فيديوهات قصيرة بالعربي عن البرمجة والأمن السيبراني والأدوات الرقمية. ببدأ بالبحث عن الفكرة، وبكتب السكريبت وبقدّمه قدام الكاميرا. ولو عندك تطبيق أو منتج تقني، بوري الجمهور إزاي يستخدمه في موقف عملي.'],
@@ -110,7 +125,8 @@ function project(i){
 }
 function reel(i){
  const r=reels[i];
- openDetails('<div class="vid"><img src="assets/cover-'+r[0]+'.jpg" alt=""><div class="inside"><small>'+t('Watch on','شاهد على')+'</small><h2 id="detail-title">'+t(r[1],r[2])+'</h2>'+platforms(r).map(([n,url,count])=>ext(n+' <span>'+count+' '+t('views','مشاهدة')+'</span>',url,'platform')).join('')+'</div></div>')
+ const channels=platforms(r);
+ openDetails('<div class="vid'+(channels.length===1?' single':'')+'"><img src="assets/cover-'+r[0]+'.jpg" alt=""><div class="inside"><small>'+t('Watch on','شاهد على')+'</small><h2 id="detail-title">'+t(r[1],r[2])+'</h2>'+channels.map(([n,url,count])=>ext(n+' <span>'+count+' '+t('views','مشاهدة')+'</span>',url,'platform')).join('')+'</div></div>')
 }
 const nav=()=>[['work','Projects','المشاريع'],['videos','Videos','الفيديوهات'],['services','Services','الخدمات'],['about','About','عني']].map(([id,a,b])=>'<a href="#'+id+'">'+t(a,b)+'</a>').join('');
 const head=(a,b)=>'<h2>'+t(a,b)+'<em>.</em></h2>';
@@ -258,8 +274,8 @@ function render(first=false){
 <div class="side"><a class="round" href="#videos" aria-label="${t('Watch my videos','شاهد فيديوهاتي')}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orb" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text direction="ltr"><textPath href="#orb" textLength="288">WATCH MY REELS • WATCH MY REELS • </textPath></text></svg><i></i></a>
 <div class="time"><span>ECPC</span> ${t('National finalist','نهائي الجمهورية')}</div></div></section>
 <section class="block" id="work"><div class="row">${head('Selected projects','مشاريع مختارة')}<button class="expand-list" id="more" aria-controls="cards"><span></span><i aria-hidden="true"></i></button></div><div id="cards" class="cards"></div></section>
-<section class="block" id="videos"><div class="row"><div>${head('Featured videos','فيديوهات مختارة')}<div class="smallnote">${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</div></div><button class="expand-list" id="moreVids" aria-controls="gallery"><span></span><i aria-hidden="true"></i></button></div>
-<div class="reels" id="gallery">${reels.map((r,i)=>`<button class="reel" ${i>5&&!allReels?"hidden":""} data-reel="${i}"><span class="cover"><img loading="lazy" src="assets/cover-${r[0]}.jpg" alt=""><span class="play">▶</span><b dir="ltr">${r[4]}</b></span><strong>${t(r[1],r[2])}</strong></button>`).join('')}</div>
+<section class="block" id="videos"><div class="row"><div>${head('Featured videos','فيديوهات مختارة')}<div class="smallnote"><span>${t('Facebook views · 26 Dec 2026','مشاهدات فيسبوك · ٢٦ ديسمبر ٢٠٢٦')}</span><span>${t('Instagram views · 31 Dec 2026','مشاهدات إنستجرام · ٣١ ديسمبر ٢٠٢٦')}</span></div></div><button class="expand-list" id="moreVids" aria-controls="gallery"><span></span><i aria-hidden="true"></i></button></div>
+<div class="reels" id="gallery">${reels.map(reelCard).join('')}</div>
 <div class="links socials">${resources()}${links({Instagram:socials.Instagram,TikTok:socials.TikTok,Facebook:socials.Facebook})}</div></section>
 <section class="block split" id="services"><div>${head('Services','خدماتي')}<p>${t('Have a project in mind?','عندك فكرة مشروع؟')}</p>${ext(t('Tell me about it','احكيلي عنها'),wa,'underline')}</div>
 <div>${services.map(([en,arab,a,b],i)=>`<details ${i===0?'open':''}><summary><i>0${i+1}</i>${t(en,arab)}<span></span></summary><p>${t(a,b)}</p>${ext(t('Ask about this service','اسأل عن الخدمة'),wa+'?text='+encodeURIComponent(t('Hi Paula, I’d like to discuss ','أهلاً يا بولا، حابب أتكلم معاك عن ')+t(en,arab)),'service-link')}</details>`).join('')}</div></section>
